@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Renata Nasuti · Portfolio</title>
-<meta name="description" content="El museo de mis trabajos: webs, agentes con IA y marketing de experiencias. Buenos Aires, trabajo remoto.">
+<title>Renata Nasuti · Outbound Marketing + IA</title>
+<meta name="description" content="Outbound Marketing freelance con IA: prospección B2B, agentes, webs y marketing de experiencias. Buenos Aires, trabajo remoto.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nasutirenata-web.github.io/laboral/">
+<meta property="og:title" content="Renata Nasuti · Outbound Marketing + IA">
+<meta property="og:description" content="Prospección B2B, agentes, webs y experiencias. Trabajo remoto.">
+<meta property="og:image" content="https://nasutirenata-web.github.io/laboral/img/compartir.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23371263'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Georgia' text-anchor='middle' fill='white'%3ERN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,7 +18,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 16px/1.55 Figtree,system-ui,sans-serif;background:var(--piedra);color:var(--ciruela)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#ffffff4d,#ffffff33),url(img/pared.jpg) 50% 45%/cover}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/pared-blanca.jpg) 50% 45%/cover}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,.num{font-family:"Cormorant Garamond",Garamond,serif;font-weight:500;line-height:1.02}
@@ -25,6 +30,9 @@ h1,h2,h3,.num{font-family:"Cormorant Garamond",Garamond,serif;font-weight:500;li
  border:1px solid #ffffffd9;
  -webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
  box-shadow:inset 0 0 0 1px #8a4fd826,inset 0 2px 1px #fff,inset 0 -10px 18px -12px #8a4fd870,inset 9px 0 16px -13px #2cc7c0aa,0 26px 40px -22px #3712634d}
+
+html,body{overflow-x:clip}
+.plano{flex-wrap:wrap;justify-content:center;width:max-content;border-radius:26px!important}
 
 /* entrada */
 .entrada{height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;perspective:1600px}
@@ -94,11 +102,83 @@ h1,.rotulo h2,.salida h2{text-transform:uppercase;letter-spacing:.04em;backgroun
 
 dialog{padding:10px;margin:auto;width:min(1000px,94vw);max-height:92vh;border-radius:30px;color:var(--ciruela);background-color:#f4effb}
 dialog::backdrop{background:#2a0d4a8c;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-dialog img{width:100%;max-height:68vh;object-fit:contain;border-radius:20px}
-dialog div{padding:14px 14px 6px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+#escena img,#escena video{width:100%;max-height:68vh;object-fit:contain;border-radius:20px}
+#escena.web{height:72vh;overflow:hidden;position:relative;border-radius:20px;background:#fff}
+#escena iframe{border:0;position:absolute;top:0;left:0;transform-origin:top left}
+#escena{display:block;padding:0}
+.marco video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+dialog div:not(#escena){padding:14px 14px 6px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 dialog h3{font-size:28px}
 dialog a{font-weight:700;color:var(--violeta)}
 dialog button{font:700 14px Figtree,sans-serif;cursor:pointer;border:0;background:var(--ciruela);color:#fff;padding:10px 20px;border-radius:99px}
+
+/* la ventana: un recuadro de vidrio grueso, como las fichas de las publicaciones */
+dialog#lupa{padding:16px;border-radius:44px;border:1px solid #fff;color:var(--ciruela);
+ background:linear-gradient(135deg,#ffffffb3,#ffffff40 30%,#e7defa59 62%,#d5f4f259 80%,#ffffffa6);
+ -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+ box-shadow:inset 0 0 0 2px #ffffffe6,inset 0 0 0 9px #ffffff33,inset 0 0 0 10px #b39ae066,inset 0 0 0 11px #fff,
+  inset 0 4px 2px #fff,inset 0 -18px 26px -16px #8a4fd899,inset 16px 0 24px -18px #2cc7c0cc,inset -16px 0 24px -18px #b07bf0cc,
+  0 1px 0 1px #b39ae04d,0 46px 70px -28px #37126366}
+dialog#lupa::backdrop{background:#f4f2ee8c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#lupa #escena{border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #fff,0 0 0 5px #ffffff73,0 0 0 6px #b39ae059,0 10px 24px -10px #37126359}
+#lupa #escena.web{height:72vh}
+#lupa>div:not(#escena){padding:16px 10px 4px}
+#lupa a,#lupa button{display:inline-block;text-decoration:none;font:700 14px Figtree,sans-serif;color:var(--ciruela);cursor:pointer;padding:10px 20px;border-radius:99px;border:1px solid #fff;
+ background:linear-gradient(160deg,#fff,#ffffff59 55%,#e9e0f8b3);box-shadow:inset 0 0 0 1px #8a4fd833,inset 0 -6px 10px -7px #8a4fd8aa,0 8px 16px -9px #37126373}
+#lupa #extra{margin-left:auto;margin-right:-6px}
+
+/* placas de vidrio pegadas a la pared, como las publicaciones */
+.placas{list-style:none;display:grid;gap:30px;flex:none;width:min(100%,620px)}
+.placa{display:flex;align-items:center;gap:18px;padding:26px 26px;border-radius:40px;border:1px solid #fff;position:relative;
+ background:linear-gradient(135deg,#ffffffcc,#ffffff40 34%,#e7defa4d 64%,#d5f4f259 82%,#ffffffb3);
+ -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+ box-shadow:inset 0 0 0 2px #fffffff2,inset 0 0 0 8px #ffffff40,inset 0 0 0 9px #b39ae05c,inset 0 0 0 10px #fff,
+  inset 0 -16px 22px -15px #8a4fd8a6,inset 16px 0 20px -17px #2cc7c0d9,inset -16px 0 20px -17px #b07bf0d9,
+  0 2px 3px #3712631f,14px 22px 30px -16px #37126359}
+.lente{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:1px solid #fff;background:linear-gradient(150deg,#fff,#ffffff33 50%,#d9cbf58c);box-shadow:inset 0 0 0 1px #8a4fd833,inset 0 -8px 12px -8px #8a4fd8aa,0 8px 14px -8px #37126366}
+.lente svg{width:36px;fill:none;stroke:url(#iris);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.dato{flex:1;min-width:0;font-size:14.5px}
+.dato b{display:block;font:600 28px/1.1 "Cormorant Garamond",serif;margin-bottom:3px}
+.placa em{flex:none;font:700 13px Figtree,sans-serif;font-style:normal;padding:7px 14px;border-radius:99px;color:#fff;background:linear-gradient(100deg,var(--violeta),var(--turquesa))}
+.sello{display:inline-block;margin-top:20px;font:700 14px Figtree,sans-serif;padding:9px 18px;border-radius:99px;color:#fff;background:linear-gradient(100deg,var(--ciruela),var(--violeta) 55%,var(--turquesa))}
+@media(max-width:520px){.placa{gap:12px;padding:22px 18px;border-radius:32px;flex-wrap:wrap}.lente{width:52px;height:52px}.lente svg{width:28px}.dato{flex-basis:60%}.placa em{margin-left:64px}}
+
+.placa{flex-wrap:wrap}
+.explica{flex-basis:100%;font-size:14.5px;line-height:1.45}
+.explica h3{font:700 12px Figtree,sans-serif;color:var(--violeta);margin:6px 0 3px}
+.explica ol{padding-left:18px;display:grid;gap:4px}
+@media(max-width:520px){.placa .dato{flex:1}.placa em{margin-left:0}}
+@media(min-width:900px) and (min-height:560px){
+ .caminar .placas{grid-template-columns:repeat(3,clamp(230px,21vw,300px));width:auto;gap:22px;align-items:stretch}
+ .caminar .placa{align-content:flex-start;padding:24px 22px;gap:12px}
+ .caminar .placa .lente{width:52px;height:52px}.caminar .placa .lente svg{width:28px}
+ .caminar .placa .dato{flex:1}.caminar .dato b{font-size:25px}
+ .caminar .placa em{order:3}
+}
+
+/* pared curva de pantallas */
+.curva{flex:none;position:relative;width:calc(100% + 44px);height:calc(var(--alto) * 1.3 + 56px);overflow:hidden;cursor:grab;touch-action:pan-y;transform-style:flat;perspective:var(--p,700px);user-select:none}
+.curva button{position:absolute;left:50%;top:50%;width:var(--ancho);margin-left:calc(var(--ancho) / -2);margin-top:calc(var(--alto) / -2 - 20px);padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--ciruela)}
+.curva .vidriera{display:block;height:var(--alto);padding:8px;border-radius:24px;border:1px solid #fff;background:linear-gradient(135deg,#ffffffe6,#ffffff59 40%,#e7defa80 70%,#d5f4f280);
+ box-shadow:inset 0 0 0 1px #b39ae059,inset 0 -12px 18px -12px #8a4fd899,0 18px 26px -18px #37126373}
+.curva img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:17px;display:block;pointer-events:none}
+.curva .nombre{display:block;margin-top:10px;font:600 19px/1.15 "Cormorant Garamond",serif}
+.curva:active{cursor:grabbing}
+#webs .curva{--ancho:200px;--alto:250px}
+#experiencias .curva{--ancho:250px;--alto:170px}
+@media(min-width:900px) and (min-height:560px){
+ .caminar .curva{width:84vw}
+ .caminar #webs .curva{--ancho:clamp(210px,19vw,300px);--alto:min(52vh,380px)}
+ .caminar #experiencias .curva{--ancho:clamp(280px,27vw,420px);--alto:min(40vh,290px)}
+}
+
+.diario{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
+.diario .titulo h3{font:600 34px/1.1 "Cormorant Garamond",serif}
+.diario .titulo .tec{color:var(--violeta);font-weight:700}
+@media(min-width:900px) and (min-height:560px){.caminar .diario{width:auto}}
+
+#lupa #escena.larga{width:min(calc(100vw - 96px),900px);overflow-y:auto;background:#0b0d16}
+#lupa #escena.larga img{width:100%;height:auto;max-width:none;max-height:none;display:block}
 
 /* en compu se camina de costado */
 @media(min-width:900px) and (min-height:560px){
@@ -114,7 +194,7 @@ dialog button{font:700 14px Figtree,sans-serif;cursor:pointer;border:0;backgroun
  .caminar .marco{width:min(46vw,84vh)}
  .caminar .marco.alto{width:min(22vw,40vh)}
  .caminar .cartela{width:240px}
- .caminar .vitrinas{grid-template-columns:repeat(4,clamp(160px,13vw,200px));gap:18px;width:auto}
+ .caminar .vitrinas{grid-template-columns:repeat(3,clamp(170px,15vw,220px));gap:18px;width:auto}
  .caminar .salida{min-width:70vw}
 }
 @media(max-width:520px){
@@ -154,8 +234,9 @@ dialog[open]{animation:acercar .55s cubic-bezier(.2,.8,.2,1)}
 <header class="entrada" id="entrada">
  <div class="hall">
   <h1>Museo<br>Renata Nasuti</h1>
-  <p>Webs, experiencias y agentes con IA · 2021 – 2026</p>
-  <a class="boton" href="#artista">Empezar el recorrido ↓</a>
+  <p><b>Outbound Marketing Freelance</b><br>Agentes · webs · experiencias · trabajo remoto</p>
+  <p class="sello">Todo lo que hago, lo hago con IA</p><br>
+  <a class="boton" href="#artista">Empezar el recorrido ↓</a> <a class="boton" href="#contacto">Contactame</a>
  </div>
  <div class="puerta izq" aria-hidden="true"></div>
  <div class="puerta der" aria-hidden="true"></div>
@@ -171,73 +252,93 @@ dialog[open]{animation:acercar .55s cubic-bezier(.2,.8,.2,1)}
 <div class="pista" id="pista">
 
  <section class="sala" id="artista">
-  <div class="rotulo"><b>Sala 1</b><h2>La artista</h2><p>Hago que las marcas se vean, se vivan y funcionen.</p><p>En compu y celular: seguí bajando para caminar por el museo.</p></div>
+  <div class="rotulo"><b>Sala 1</b><h2>La creadora</h2><p>Hoy trabajo como <b>Outbound Marketing Freelance</b>. Además creo agentes, webs y experiencias de marca.</p><p class="sello">Todo con IA</p><p>Seguí bajando para caminar por el museo.</p></div>
   <article class="obra">
    <button class="marco alto"><img src="img/renata.jpg" alt="Retrato de Renata Nasuti" style="object-position:50% 20%"></button>
-   <div class="cartela"><h3>Renata Nasuti</h3><p class="tec">Buenos Aires · trabajo remoto</p><p>Diseño web, marketing de experiencias y agentes con IA.</p></div>
-  </article>
- </section>
-
- <section class="sala" id="webs">
-  <div class="rotulo"><b>Sala 2</b><h2>Webs</h2><p>Tocá un cuadro para verlo de cerca.</p></div>
-  <article class="obra">
-   <button class="marco"><img src="img/lucas.jpg" alt="Web presskit de Lucas Ramos"></button>
-   <div class="cartela"><h3>Lucas Ramos</h3><p class="tec">Web presskit para DJ · Playskit</p><p>Música, fotos, flyers y contratación en un solo link.</p><a href="https://lucasramosdj.github.io/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
-  </article>
-  <article class="obra">
-   <button class="marco"><img src="img/faustino.jpg" alt="Web presskit de Faustino Larroucau"></button>
-   <div class="cartela"><h3>Faustino Larroucau</h3><p class="tec">Web presskit para DJ · Playskit</p><p>Su color, su figura en primer plano y el booking a mano.</p><a href="https://faustino-larroucau-music.vercel.app/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
-  </article>
-  <article class="obra">
-   <button class="marco"><img src="img/magdalena.jpg" alt="Web presskit de Magdalena"></button>
-   <div class="cartela"><h3>Magdalena</h3><p class="tec">Web presskit para DJ en Hamburgo · Playskit</p><p>Inglés y español, dos modos de color, gira y prensa.</p><a href="https://magdalena-music.vercel.app" target="_blank" rel="noopener">Abrir la web ↗</a></div>
-  </article>
-  <article class="obra">
-   <button class="marco"><img src="img/playskit.jpg" alt="Sitio de Playskit"></button>
-   <div class="cartela"><h3>Playskit</h3><p class="tec">Proyecto propio · marca y sitio</p><p>Mi estudio de presskits: identidad, venta y contenido.</p></div>
-  </article>
-  <article class="obra">
-   <button class="marco"><img src="img/capsule.jpg" alt="Web de Capsule GTM"></button>
-   <div class="cartela"><h3>Capsule GTM</h3><p class="tec">Proyecto propio · plataforma B2B</p><p>Marketing B2B construido con IA.</p><a href="https://capsule-gtm.com.ar/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+   <div class="cartela"><h3>Renata Nasuti</h3><p class="tec">Buenos Aires · trabajo remoto</p><p>Outbound Marketing + IA.</p></div>
   </article>
  </section>
 
  <section class="sala" id="agentes">
-  <div class="rotulo"><b>Sala 3</b><h2>Agentes con IA</h2><p>Cuatro skills en Claude Code que llevan una venta de punta a punta. Yo reviso y decido.</p></div>
-  <ul class="vitrinas">
-   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="17"/><path d="M41 41l13 13M20 26a9 9 0 0 1 8-7"/></svg></div><div class="pedestal"><b>Prospección</b><span>Encuentra DJs y redacta el primer mensaje.</span></div></li>
-   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="34" height="42" rx="6"/><path d="M20 10h28a6 6 0 0 1 6 6v32M18 30h18M18 38h18M18 46h10"/></svg></div><div class="pedestal"><b>Contenido</b><span>Guiones, carruseles e historias.</span></div></li>
-   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h48v32H30L18 56V44H8z"/><path d="M21 28l8 8 15-16"/></svg></div><div class="pedestal"><b>Cierre</b><span>Planes, objeciones y cobro por chat.</span></div></li>
-   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="11" width="52" height="42" rx="7"/><path d="M6 23h52M13 17h1M19 17h1M22 33l-7 6 7 6M42 33l7 6-7 6M35 31l-6 16"/></svg></div><div class="pedestal"><b>Web</b><span>Del material del cliente a la publicación.</span></div></li>
+  <div class="rotulo"><b>Sala 2</b><h2>Todo<br>con IA.</h2><p>Agentes de marketing + IA. La IA hace el trabajo repetido; yo reviso y decido.</p></div>
+  <ul class="placas">
+   <li class="placa"><span class="lente"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="17"/><path d="M41 41l13 13M20 26a9 9 0 0 1 8-7"/></svg></span><span class="dato"><b>Prospección</b></span><em>con IA</em><div class="explica"><h3>Qué hago</h3><p>Busco contactos en empresas de cualquier rubro.</p><h3>Cómo</h3><ol><li>Con Capsule GTM y Claude Code busco las empresas y a quién escribirle.</li><li>La IA redacta el primer mensaje.</li><li>Lo reviso, lo ajusto y lo envío yo.</li></ol></div></li>
+   <li class="placa"><span class="lente"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h48v32H30L18 56V44H8z"/><path d="M21 28l8 8 15-16"/></svg></span><span class="dato"><b>Cierre</b></span><em>con IA</em><div class="explica"><h3>Qué hago</h3><p>Acompaño cada contacto hasta la propuesta.</p><h3>Cómo</h3><ol><li>Sigo contactos, mensajes y pendientes en un panel que desarrollé con IA.</li><li>Claude Code arma la propuesta y el seguimiento.</li><li>Decido yo qué se ofrece y cuándo.</li></ol></div></li>
+   <li class="placa"><span class="lente"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="11" width="52" height="42" rx="7"/><path d="M6 23h52M13 17h1M19 17h1M22 33l-7 6 7 6M42 33l7 6-7 6M35 31l-6 16"/></svg></span><span class="dato"><b>Web</b></span><em>con IA</em><div class="explica"><h3>Qué hago</h3><p>Hago webs, landings y presskits.</p><h3>Cómo</h3><ol><li>Junto el material y defino la identidad visual.</li><li>La diseño y la programo con Claude Code.</li><li>La reviso y la publico en GitHub Pages.</li></ol></div></li>
   </ul>
+ </section>
+
+ <section class="sala" id="capsule">
+  <div class="rotulo"><b>Sala 3</b><h2>Capsule GTM</h2><p>Mi plataforma de marketing B2B + IA.</p><p class="sello">Construida con IA</p></div>
   <article class="obra">
-   <button class="marco alto"><img src="img/capsule1.jpg" alt="Pieza de Capsule GTM: la misma empresa, tres veces"></button>
-   <div class="cartela"><h3>La misma empresa</h3><p class="tec">Pieza de contenido · Capsule GTM</p></div>
+   <button class="marco" data-larga="img/capsule-completa.jpg?v=2"><img src="img/capsule.jpg" alt="Web de Capsule GTM"></button>
+   <div class="cartela"><h3>Capsule GTM</h3><p class="tec">Proyecto propio · plataforma B2B</p><p>La web y la marca.</p><a href="https://capsule-gtm.com.ar/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
   </article>
   <article class="obra">
-   <button class="marco alto"><img src="img/capsule2.jpg" alt="Pieza de Capsule GTM: el mensaje es tu marca"></button>
-   <div class="cartela"><h3>El mensaje</h3><p class="tec">Pieza de contenido · Capsule GTM</p></div>
+   <button class="marco alto"><video src="video/tresveces.mp4" aria-label="La misma empresa, tres veces" muted loop playsinline autoplay></video></button>
+   <div class="cartela"><h3>La misma empresa, tres veces</h3><p class="tec">Pieza animada · Capsule GTM</p></div>
   </article>
   <article class="obra">
-   <button class="marco alto"><img src="img/capsule3.jpg" alt="Pieza de Capsule GTM: la demo salió bien, ¿y después?"></button>
-   <div class="cartela"><h3>Después de la demo</h3><p class="tec">Pieza de contenido · Capsule GTM</p></div>
+   <button class="marco alto"><video src="video/mensaje.mp4" aria-label="El mensaje es tu marca" muted loop playsinline autoplay></video></button>
+   <div class="cartela"><h3>El mensaje es tu marca</h3><p class="tec">Pieza animada · Capsule GTM</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco alto"><video src="video/demo.mp4" aria-label="Después de la demo" muted loop playsinline autoplay></video></button>
+   <div class="cartela"><h3>Después de la demo</h3><p class="tec">Pieza animada · Capsule GTM</p></div>
+  </article>
+ </section>
+
+ <section class="sala" id="webs">
+  <div class="rotulo"><b>Sala 4</b><h2>Webs</h2><p>Arrastrá para girar. Tocá una pantalla para entrar y recorrerla.</p><p class="sello">Diseñadas y programadas con IA</p></div>
+  <article class="obra">
+   <button class="marco" data-larga="img/capsule-completa.jpg?v=2"><img src="img/capsule-m.jpg" alt="Web de Capsule GTM"></button>
+   <div class="cartela"><h3>Capsule GTM</h3><p class="tec">Proyecto propio · plataforma B2B</p><a href="https://capsule-gtm.com.ar/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco" data-url="https://lucasramosdj.github.io/"><img src="img/lucas.jpg" alt="Web presskit de Lucas Ramos"></button>
+   <div class="cartela"><h3>Lucas Ramos</h3><p class="tec">Web presskit para DJ · Playskit</p><p>Música, fotos, flyers y contratación.</p><a href="https://lucasramosdj.github.io/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco" data-url="https://faustino-larroucau-music.vercel.app/"><img src="img/faustino.jpg" alt="Web presskit de Faustino Larroucau"></button>
+   <div class="cartela"><h3>Faustino Larroucau</h3><p class="tec">Web presskit para DJ · Playskit</p><p>Su color, su figura y el booking a mano.</p><a href="https://faustino-larroucau-music.vercel.app/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco" data-url="https://magdalena-music.vercel.app/"><img src="img/magdalena.jpg" alt="Web presskit de Magdalena"></button>
+   <div class="cartela"><h3>Magdalena</h3><p class="tec">Web presskit para DJ en Hamburgo</p><p>Inglés y español, gira y prensa.</p><a href="https://magdalena-music.vercel.app/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco" data-url="https://nasutirenata-web.github.io/playskit-web/"><img src="img/playskit.jpg" alt="Sitio de Playskit"></button>
+   <div class="cartela"><h3>Playskit</h3><p class="tec">Proyecto propio · marca y sitio</p><p>Mi estudio de presskits.</p><a href="https://nasutirenata-web.github.io/playskit-web/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
   </article>
  </section>
 
  <section class="sala" id="experiencias">
-  <div class="rotulo"><b>Sala 4</b><h2>Experiencias</h2><p>Eventos y viajes con Beatz Productora, Auckland, Maxdream y Vail Travel: proveedores, cronogramas y trato con la gente.</p></div>
+  <div class="rotulo"><b>Sala 5</b><h2>Experiencias</h2><p class="sello">Hoy les sumo IA</p><p>Eventos y viajes con Beatz Productora, Auckland, Maxdream y Vail Travel: proveedores, cronogramas y trato con la gente.</p></div>
   <div class="cifra"><span class="num">300</span>asistentes en los eventos que coordiné</div>
   <div class="cifra"><span class="num">6</span>viajes grupales</div>
   <div class="cifra"><span class="num">35</span>pasajeros por salida</div>
   <article class="obra">
-   <button class="marco"><img src="img/visuales.jpg" alt="Planos de visuales: ojos, aros de luz y un eclipse sobre el mar"></button>
-   <div class="cartela"><h3>Visuales para cabina</h3><p class="tec">Proyecto propio · VJ</p><p>Parten de mis propios ojos y terminan en paisajes.</p></div>
+   <button class="marco"><img src="img/li-anticipacion.jpg" alt="Publicación: The Anticipation Lab"></button>
+   <div class="cartela"><h3>The Anticipation Lab</h3><p class="tec">Mi LinkedIn · marketing + IA</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/li-memoria.jpg" alt="Publicación: ¿Puede una marca tener memoria?"></button>
+   <div class="cartela"><h3>¿Puede una marca tener memoria?</h3><p class="tec">Mi LinkedIn · marketing + IA</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/li-criterio.jpg" alt="Publicación: The Age of Criteria"></button>
+   <div class="cartela"><h3>The Age of Criteria</h3><p class="tec">Mi LinkedIn · marketing + IA</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/li-marca.jpg" alt="Publicación: Ninguna por sí sola"></button>
+   <div class="cartela"><h3>Ninguna por sí sola</h3><p class="tec">Mi LinkedIn · marketing + IA</p></div>
   </article>
  </section>
 
  <section class="sala" id="archivo">
-  <div class="rotulo"><b>Sala 5</b><h2>Archivo</h2><p>Dónde trabajé y con qué.</p></div>
+  <div class="rotulo"><b>Sala 6</b><h2>Archivo</h2><p>Dónde trabajé y con qué.</p></div>
   <div class="ficha"><h3>Recorrido</h3><ul>
+   <li>Outbound Marketing freelance<span>2026 – actualidad · prospección B2B, outreach con IA y seguimiento en CRM</span></li>
    <li>Playskit y Capsule GTM<span>2026 · webs, contenido y flujos con IA</span></li>
    <li>Agustín Cuenca<span>2022 – 2023 · proyectos digitales y Marketing Operations</span></li>
    <li>Auckland, Maxdream y Vail Travel<span>2021 – 2024 · experiencia del cliente y operaciones</span></li>
@@ -253,11 +354,11 @@ dialog[open]{animation:acercar .55s cubic-bezier(.2,.8,.2,1)}
 
  <section class="sala" id="contacto">
   <div class="salida">
-   <h2>Salida</h2>
-   <p>¿Sumamos tu proyecto a la colección?<br>Jornada completa, parcial o por proyecto.</p>
+   <h2>Remoto</h2>
+   <p>¿Necesitás prospectos nuevos? Hago outbound con IA.<br>Jornada completa, parcial o por proyecto.</p>
+   <a class="boton" href="https://linkedin.com/in/renata-experience/" target="_blank" rel="noopener">Hablemos por LinkedIn ↗</a>
    <a class="boton" href="mailto:Renataexp.lab@gmail.com">Renataexp.lab@gmail.com</a>
-   <a class="boton" href="https://linkedin.com/in/renata-experience/" target="_blank" rel="noopener">LinkedIn ↗</a>
-   <a class="boton" href="cv.pdf" download="Renata_Nasuti_CV.pdf">Llevate el folleto (CV) ↓</a>
+   <a class="boton" href="cv-outbound.pdf" download="Renata_Nasuti_CV.pdf">Llevate el folleto (CV) ↓</a>
   </div>
  </section>
 
@@ -266,10 +367,10 @@ dialog[open]{animation:acercar .55s cubic-bezier(.2,.8,.2,1)}
 </main>
 
 <nav class="plano" aria-label="Plano del museo">
- <a href="#artista">Artista</a><a href="#webs">Webs</a><a href="#agentes">Agentes</a><a href="#experiencias">Experiencias</a><a href="#archivo">Archivo</a><a href="#contacto">Salida</a><button id="guia" type="button" aria-pressed="false" aria-label="Visita guiada">▶<span> Visita guiada</span></button>
+ <a href="#artista">Creadora</a><a href="#agentes">Agentes</a><a href="#capsule">Capsule</a><a href="#webs">Webs</a><a href="#experiencias">Experiencias</a><a href="#archivo">Archivo</a><a href="#contacto">Contacto</a><button id="guia" type="button" aria-pressed="false" aria-label="Visita guiada">▶<span> Visita guiada</span></button>
 </nav>
 
-<dialog id="lupa"><img alt=""><div><h3></h3><span id="extra"></span><button>Cerrar</button></div></dialog>
+<dialog id="lupa"><div id="escena"></div><div><h3></h3><span id="extra"></span><button>Cerrar</button></div></dialog>
 
 <script>
 const raiz = document.documentElement, museo = document.getElementById("museo"), pista = document.getElementById("pista");
@@ -331,21 +432,34 @@ addEventListener("keydown", e => {
   scrollBy({top: (e.key === "ArrowRight" ? 1 : -1) * innerWidth * .5, behavior: "smooth"});
 });
 
-const lupa = document.getElementById("lupa");
+const lupa = document.getElementById("lupa"), escena = document.getElementById("escena");
+// la web se arma a tamaño de compu y se achica, así entra entera en una ventana chica
+function encajar() {
+  const f = escena.querySelector("iframe"); if (!f) return;
+  const k = escena.clientWidth / 1280;
+  Object.assign(f.style, {width: "1280px", height: escena.clientHeight / k + "px", transform: `scale(${k})`});
+}
+addEventListener("resize", encajar);
 document.querySelectorAll(".marco").forEach(m => m.onclick = () => {
-  const obra = m.closest(".obra"), img = m.querySelector("img"), link = obra.querySelector(".cartela a");
-  lupa.querySelector("img").src = img.src;
-  lupa.querySelector("img").alt = img.alt;
+  const obra = m.closest(".obra"), dentro = m.querySelector("img, video"), link = obra.querySelector(".cartela a");
+  let pieza;
+  if (m.dataset.url) pieza = Object.assign(document.createElement("iframe"), {src: m.dataset.url, title: "Web de " + obra.querySelector("h3").textContent});
+  else if (m.dataset.larga) pieza = Object.assign(new Image(), {src: m.dataset.larga, alt: "La web de Capsule, de punta a punta"});
+  else { pieza = dentro.cloneNode(true); pieza.removeAttribute("style"); if (pieza.tagName === "VIDEO") Object.assign(pieza, {muted: true, controls: true, autoplay: true}); }
+  escena.className = m.dataset.url ? "web" : m.dataset.larga ? "web larga" : "";
+  escena.replaceChildren(pieza);
+  escena.scrollTop = 0;
   lupa.querySelector("h3").textContent = obra.querySelector("h3").textContent;
   document.getElementById("extra").replaceChildren(...(link ? [link.cloneNode(true)] : []));
-  lupa.showModal();
+  lupa.showModal(); encajar();
 });
 lupa.querySelector("button").onclick = () => lupa.close();
+lupa.addEventListener("close", () => escena.replaceChildren());
 lupa.onclick = e => { if (e.target === lupa) lupa.close(); };
 // animaciones de museo
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   raiz.classList.add("anima");
-  const piezas = document.querySelectorAll(".rotulo, .obra, .vitrinas li, .cifra, .ficha, .salida");
+  const piezas = document.querySelectorAll(".rotulo, .obra, .placa, .cifra, .ficha, .salida");
   document.querySelectorAll(".vitrinas li").forEach((li, i) => li.style.setProperty("--d", i * .25 + "s"));
   document.querySelectorAll(".vidrio svg > *").forEach(p => p.setAttribute("pathLength", "1"));
   const contar = num => {
@@ -405,6 +519,65 @@ guia.onclick = () => {
 ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => addEventListener(ev, e => {
   if (tour && !guia.contains(e.target)) parar();
 }, {passive: true}));
+// Webs y Experiencias: las pantallas forman una pared curva que gira
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll("#webs, #experiencias").forEach(sala => {
+  const obras = [...sala.querySelectorAll(".obra")];
+  const curva = Object.assign(document.createElement("div"), {className: "curva"});
+  const copias = Math.ceil(12 / obras.length);
+  const paneles = Array.from({length: obras.length * copias}, (_, i) => {
+    const obra = obras[i % obras.length], nombre = obra.querySelector("h3").textContent, b = document.createElement("button");
+    b.innerHTML = `<span class="vidriera"><img src="${obra.querySelector("img").getAttribute("src")}" alt=""></span><span class="nombre"></span>`;
+    b.querySelector(".nombre").textContent = nombre;
+    b.setAttribute("aria-label", "Abrir " + nombre);
+    if (i >= obras.length) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+    b.onclick = () => { if (!arrastro) obra.querySelector(".marco").click(); };
+    curva.append(b);
+    return b;
+  });
+  obras.forEach(o => o.remove());
+  if (sala.id === "experiencias") {
+    const diario = document.createElement("div");
+    diario.className = "diario";
+    diario.innerHTML = `<div class="titulo"><p class="tec">Newsletter</p><h3>Mi diario</h3><p>Lo que aprendo y aplico: marketing, experiencias e IA.</p></div>`;
+    diario.append(curva); sala.append(diario);
+  } else sala.append(curva);
+
+  let giro = 0, x0 = null, arrastro = false, encima = false, visible = false, antes = 0;
+  function dibujar() {
+    const W = curva.clientWidth, R = W * .9, paso = (paneles[0].offsetWidth + 18) / R, vuelta = paso * paneles.length;
+    curva.style.setProperty("--p", W * 1.2 + "px");
+    paneles.forEach((b, i) => {
+      const a = (((i * paso + giro) % vuelta) + vuelta * 1.5) % vuelta - vuelta / 2;
+      b.style.visibility = Math.abs(a) < 1 ? "visible" : "hidden";
+      b.style.transform = `translate3d(${R * Math.sin(a)}px,0,${R * (1 - Math.cos(a))}px) rotateY(${-a}rad)`;
+    });
+  }
+  function girar(t) {
+    if (!visible) return;
+    if (!quieto && !encima && x0 === null && !lupa.open) giro -= Math.min(t - antes, 50) * .00006;
+    antes = t; dibujar(); requestAnimationFrame(girar);
+  }
+  new IntersectionObserver(([v]) => {
+    const estaba = visible; visible = v.isIntersecting;
+    if (visible && !estaba) { antes = performance.now(); requestAnimationFrame(girar); }
+  }).observe(curva);
+  curva.onpointerdown = e => { x0 = e.clientX; arrastro = false; };
+  addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    const d = e.clientX - x0;
+    if (Math.abs(d) > 5) arrastro = true;
+    if (arrastro) { giro += d / (curva.clientWidth * .9); x0 = e.clientX; }
+  });
+  ["pointerup", "pointercancel"].forEach(ev => addEventListener(ev, () => x0 = null));
+  curva.addEventListener("focusin", e => {
+    if (!e.target.matches(":focus-visible")) return;
+    encima = true; curva.scrollLeft = 0;
+    giro = -paneles.indexOf(e.target) * (paneles[0].offsetWidth + 18) / (curva.clientWidth * .9);
+  });
+  curva.addEventListener("focusout", () => encima = false);
+  dibujar();
+});
 medir();
 </script>
 </body>
