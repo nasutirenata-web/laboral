@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renata Nasuti · Portfolio</title>
+<meta name="description" content="El museo de mis trabajos: webs, agentes con IA y marketing de experiencias. Buenos Aires, trabajo remoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ciruela:#371263;--violeta:#8a4fd8;--turquesa:#0b8f8a;--lila:#e9e0f8;--piedra:#eee7e0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.55 Figtree,system-ui,sans-serif;background:var(--piedra);color:var(--ciruela)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#ffffff4d,#ffffff33),url(img/pared.jpg) 50% 45%/cover}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.num{font-family:"Cormorant Garamond",Garamond,serif;font-weight:500;line-height:1.02}
+:focus-visible{outline:2px solid var(--violeta);outline-offset:5px}
+
+/* el vidrio: una sola receta para todas las piezas */
+.vidrio,.marco,.cartela,.boton,.timbre,.plano,.ficha,dialog{
+ background:linear-gradient(135deg,#ffffff8c,#ffffff2e 42%,#e9e0f84d 70%,#ffffff70);
+ border:1px solid #ffffffd9;
+ -webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
+ box-shadow:inset 0 0 0 1px #8a4fd826,inset 0 2px 1px #fff,inset 0 -10px 18px -12px #8a4fd870,inset 9px 0 16px -13px #2cc7c0aa,0 26px 40px -22px #3712634d}
+
+/* entrada */
+.entrada{height:100svh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;perspective:1600px}
+h1,.rotulo h2,.salida h2{text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(100deg,var(--ciruela) 30%,var(--violeta) 62%,var(--turquesa));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.hall{opacity:0;transition:opacity .9s .5s}
+.abierto .hall{opacity:1}
+.hall h1{font-size:clamp(46px,9vw,124px);font-weight:400}
+.hall p{margin-top:16px;font-size:18px}
+.boton{display:inline-block;margin-top:28px;font:500 15px Figtree,sans-serif;color:var(--ciruela);text-decoration:none;cursor:pointer;padding:14px 32px;border-radius:99px;transition:translate .25s}
+.boton:hover{translate:0 -2px}
+.puerta{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(115deg,#ffffff73,#ffffff1f 38%,#d9cbf566 62%,#ffffff40);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1px solid #fff;box-shadow:inset 0 0 60px #ffffff80,0 0 30px #37126326;transition:transform 1.5s cubic-bezier(.7,0,.2,1),visibility 0s 1.5s;z-index:2}
+.puerta::after{content:"";position:absolute;top:50%;width:9px;height:150px;margin-top:-75px;border-radius:9px;background:linear-gradient(90deg,#fff,#c9b6ef 55%,#9fe3df);box-shadow:0 8px 16px -6px #37126366}
+.izq{left:0;transform-origin:left}.der{right:0;transform-origin:right}
+.izq::after{right:20px}.der::after{left:20px}
+.timbre{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:min(400px,86vw);padding:38px 28px;border-radius:34px;transition:opacity .4s,visibility .4s}
+.timbre h2{font-size:40px}
+.abierto .izq{transform:rotateY(-105deg);visibility:hidden}
+.abierto .der{transform:rotateY(105deg);visibility:hidden}
+.abierto .timbre{opacity:0;visibility:hidden}
+
+/* recorrido */
+.pista{display:flex;flex-direction:column}
+.sala{position:relative;display:flex;flex-direction:column;align-items:center;gap:64px;padding:80px 22px 110px}
+.sala+.sala{border-top:1px solid #ffffffd9}
+.rotulo{max-width:390px;flex:none}
+.rotulo b{display:block;font:500 14px Figtree,sans-serif;margin-bottom:10px;color:var(--turquesa)}
+.rotulo h2{font-size:clamp(38px,4.3vw,60px);font-weight:400}
+.rotulo p{margin-top:14px}
+
+.obra{display:flex;flex-direction:column;align-items:center;gap:20px;flex:none;max-width:100%;position:relative}
+.marco{display:block;cursor:zoom-in;padding:14px;border-radius:26px;width:min(100%,640px);transition:translate .35s}
+.marco:hover{translate:0 -8px}
+.marco img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px}
+.marco.alto{width:min(66vw,310px)}
+.marco.alto img{aspect-ratio:4/5}
+.cartela{padding:16px 20px;width:min(100%,270px);font-size:14px;border-radius:20px}
+.cartela h3{font-size:26px;font-weight:600}
+.cartela .tec{color:var(--turquesa);font-size:13px;margin:2px 0 8px}
+.cartela a{display:inline-block;margin-top:10px;font-weight:700;color:var(--violeta)}
+
+/* cúpulas de vidrio sobre pedestales */
+.vitrinas{display:grid;grid-template-columns:1fr 1fr;gap:30px 14px;flex:none;width:min(100%,780px);list-style:none}
+.vitrinas li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.vidrio{width:78%;aspect-ratio:3/3.6;border-radius:999px 999px 14px 14px;display:grid;place-items:center}
+.vidrio svg{width:52%;fill:none;stroke:url(#iris);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 6px #8a4fd855)}
+.pedestal{width:100%;margin-top:-6px;padding:30px 14px 26px;min-height:150px;border-radius:50%/18px;background:linear-gradient(90deg,#d8cec6,#f7f3ee 38%,#ece5de 70%,#d2c8c1);box-shadow:0 30px 34px -18px #3712634d,0 4px 0 -1px #fff8 inset}
+.pedestal b{font:600 clamp(20px,2.2vw,25px) "Cormorant Garamond",serif;display:block}
+.pedestal span{display:block;font-size:13px;margin-top:6px}
+
+.cifra{flex:none;text-align:center;max-width:260px}
+.num{display:block;font-size:clamp(100px,14vw,200px);font-weight:400;line-height:.95;background:linear-gradient(165deg,#ffffff 5%,#b79af0 38%,#5b2a9e 62%,#2cc7c0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 10px #3712632e)}
+
+.ficha{flex:none;width:min(100%,430px);padding:26px 28px;border-radius:28px}
+.ficha h3{font-size:30px;margin-bottom:6px}
+.ficha ul{list-style:none}
+.ficha li{padding:11px 0;border-top:1px solid #8a4fd833}
+.ficha li span{display:block;font-size:13px;opacity:.85}
+
+.salida{text-align:center;flex:none;max-width:100%}
+.salida h2{font-size:clamp(56px,9vw,130px);font-weight:400}
+.salida .boton{margin:26px 6px 0;max-width:100%;overflow-wrap:anywhere}
+
+/* plano */
+.plano{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:10;display:flex;gap:2px;padding:6px;border-radius:99px;max-width:calc(100vw - 12px);white-space:nowrap}
+.plano a{text-decoration:none;font-size:13px;font-weight:500;padding:8px 14px;border-radius:99px}
+.plano a[aria-current="true"]{background:#fff;box-shadow:0 4px 12px -5px #37126373}
+
+dialog{padding:10px;margin:auto;width:min(1000px,94vw);max-height:92vh;border-radius:30px;color:var(--ciruela);background-color:#f4effb}
+dialog::backdrop{background:#2a0d4a8c;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog img{width:100%;max-height:68vh;object-fit:contain;border-radius:20px}
+dialog div{padding:14px 14px 6px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+dialog h3{font-size:28px}
+dialog a{font-weight:700;color:var(--violeta)}
+dialog button{font:700 14px Figtree,sans-serif;cursor:pointer;border:0;background:var(--ciruela);color:#fff;padding:10px 20px;border-radius:99px}
+
+/* en compu se camina de costado */
+@media(min-width:900px) and (min-height:560px){
+ html.caminar{scroll-behavior:auto}
+ .caminar .museo{position:relative}
+ .caminar .ventana{position:sticky;top:0;height:100vh;overflow:clip}
+ .caminar .pista{flex-direction:row;width:max-content;height:100%;will-change:transform}
+ .caminar .sala{flex-direction:row;align-items:center;height:100vh;gap:9vw;padding:2vh 7vw 14vh}
+ .caminar .sala+.sala{border-top:0}
+ /* una columna de vidrio separa las salas */
+ .caminar .sala+.sala::before{content:"";position:absolute;left:-13px;top:0;bottom:0;width:26px;background:linear-gradient(90deg,#fff9,#ffffff14 30%,#b79af055 62%,#9fe3df40 80%,#fffc);box-shadow:0 0 34px #8a4fd840}
+ .caminar .obra{flex-direction:row;align-items:flex-end;gap:28px}
+ .caminar .marco{width:min(46vw,84vh)}
+ .caminar .marco.alto{width:min(22vw,40vh)}
+ .caminar .cartela{width:240px}
+ .caminar .vitrinas{grid-template-columns:repeat(4,clamp(160px,13vw,200px));gap:18px;width:auto}
+ .caminar .salida{min-width:70vw}
+}
+@media(max-width:520px){
+ .plano a{padding:8px 7px;font-size:12px}
+}
+
+/* animaciones de museo: solo con .anima (se apagan si la persona pidió menos movimiento) */
+body::before{inset:0 -8%;translate:calc(var(--paso,0) * -7%) 0}
+.marco{position:relative;overflow:hidden}
+.marco::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#ffffffa6 48%,#c9f4f166 53%,transparent 64%);translate:-130% 0;pointer-events:none}
+.anima .ver{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.anima .ver.visto{opacity:1;transform:none}
+/* se enciende la luz sobre cada obra */
+.anima .obra::before{content:"";position:absolute;left:50%;translate:-50% 0;top:-24vh;width:120%;height:60vh;background:radial-gradient(50% 75% at 50% 0,#ffffffd0,#ffffff38 45%,transparent 72%);opacity:0;pointer-events:none;z-index:-1;transition:opacity 1.6s .7s}
+.anima .obra.visto::before{opacity:1}
+.anima .visto .marco::after,.anima .marco:hover::after{animation:brillo 1.5s .5s ease-out}
+@keyframes brillo{from{translate:-130% 0}to{translate:130% 0}}
+.anima .obra .cartela{opacity:0;transform:translateX(-24px);transition:opacity .7s .9s,transform .7s .9s}
+.anima .obra.visto .cartela{opacity:1;transform:none}
+/* las cúpulas bajan sobre el pedestal y el dibujo se traza */
+.anima .vitrinas li .vidrio{transform:translateY(-60px);opacity:0;transition:transform 1.3s cubic-bezier(.3,1.3,.5,1),opacity .8s;transition-delay:var(--d)}
+.anima .vitrinas li.visto .vidrio{transform:none;opacity:1}
+.anima .vidrio svg>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease calc(var(--d) + .6s)}
+.anima .visto .vidrio svg>*{stroke-dashoffset:0}
+.anima .vitrinas li.visto .vidrio svg{animation:flotar 5s calc(var(--d) + 2s) ease-in-out infinite}
+@keyframes flotar{50%{translate:0 -8px}}
+dialog[open]{animation:acercar .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes acercar{from{opacity:0;scale:.72}}
+.plano button{font:700 13px Figtree,sans-serif;color:#fff;background:var(--ciruela);border:0;border-radius:99px;padding:8px 14px;cursor:pointer;margin-left:4px}
+@media(max-width:520px){.plano button{padding:8px 10px}.plano button span{display:none}.plano a{padding:8px 5px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="iris" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8a4fd8"/><stop offset=".55" stop-color="#4f7ad0"/><stop offset="1" stop-color="#0b8f8a"/></linearGradient></defs></svg>
+
+<header class="entrada" id="entrada">
+ <div class="hall">
+  <h1>Museo<br>Renata Nasuti</h1>
+  <p>Webs, experiencias y agentes con IA · 2021 – 2026</p>
+  <a class="boton" href="#artista">Empezar el recorrido ↓</a>
+ </div>
+ <div class="puerta izq" aria-hidden="true"></div>
+ <div class="puerta der" aria-hidden="true"></div>
+ <div class="timbre">
+  <h2>Renata Nasuti</h2>
+  <p>El museo de mis trabajos.<br>Entrada libre.</p>
+  <button class="boton" id="abrir">Entrar</button>
+ </div>
+</header>
+
+<main class="museo" id="museo">
+<div class="ventana">
+<div class="pista" id="pista">
+
+ <section class="sala" id="artista">
+  <div class="rotulo"><b>Sala 1</b><h2>La artista</h2><p>Hago que las marcas se vean, se vivan y funcionen.</p><p>En compu y celular: seguí bajando para caminar por el museo.</p></div>
+  <article class="obra">
+   <button class="marco alto"><img src="img/renata.jpg" alt="Retrato de Renata Nasuti" style="object-position:50% 20%"></button>
+   <div class="cartela"><h3>Renata Nasuti</h3><p class="tec">Buenos Aires · trabajo remoto</p><p>Diseño web, marketing de experiencias y agentes con IA.</p></div>
+  </article>
+ </section>
+
+ <section class="sala" id="webs">
+  <div class="rotulo"><b>Sala 2</b><h2>Webs</h2><p>Tocá un cuadro para verlo de cerca.</p></div>
+  <article class="obra">
+   <button class="marco"><img src="img/lucas.jpg" alt="Web presskit de Lucas Ramos"></button>
+   <div class="cartela"><h3>Lucas Ramos</h3><p class="tec">Web presskit para DJ · Playskit</p><p>Música, fotos, flyers y contratación en un solo link.</p><a href="https://lucasramosdj.github.io/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/faustino.jpg" alt="Web presskit de Faustino Larroucau"></button>
+   <div class="cartela"><h3>Faustino Larroucau</h3><p class="tec">Web presskit para DJ · Playskit</p><p>Su color, su figura en primer plano y el booking a mano.</p><a href="https://faustino-larroucau-music.vercel.app/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/magdalena.jpg" alt="Web presskit de Magdalena"></button>
+   <div class="cartela"><h3>Magdalena</h3><p class="tec">Web presskit para DJ en Hamburgo · Playskit</p><p>Inglés y español, dos modos de color, gira y prensa.</p><a href="https://magdalena-music.vercel.app" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/playskit.jpg" alt="Sitio de Playskit"></button>
+   <div class="cartela"><h3>Playskit</h3><p class="tec">Proyecto propio · marca y sitio</p><p>Mi estudio de presskits: identidad, venta y contenido.</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco"><img src="img/capsule.jpg" alt="Web de Capsule GTM"></button>
+   <div class="cartela"><h3>Capsule GTM</h3><p class="tec">Proyecto propio · plataforma B2B</p><p>Marketing B2B construido con IA.</p><a href="https://capsule-gtm.com.ar/" target="_blank" rel="noopener">Abrir la web ↗</a></div>
+  </article>
+ </section>
+
+ <section class="sala" id="agentes">
+  <div class="rotulo"><b>Sala 3</b><h2>Agentes con IA</h2><p>Cuatro skills en Claude Code que llevan una venta de punta a punta. Yo reviso y decido.</p></div>
+  <ul class="vitrinas">
+   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="17"/><path d="M41 41l13 13M20 26a9 9 0 0 1 8-7"/></svg></div><div class="pedestal"><b>Prospección</b><span>Encuentra DJs y redacta el primer mensaje.</span></div></li>
+   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="34" height="42" rx="6"/><path d="M20 10h28a6 6 0 0 1 6 6v32M18 30h18M18 38h18M18 46h10"/></svg></div><div class="pedestal"><b>Contenido</b><span>Guiones, carruseles e historias.</span></div></li>
+   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h48v32H30L18 56V44H8z"/><path d="M21 28l8 8 15-16"/></svg></div><div class="pedestal"><b>Cierre</b><span>Planes, objeciones y cobro por chat.</span></div></li>
+   <li><div class="vidrio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="11" width="52" height="42" rx="7"/><path d="M6 23h52M13 17h1M19 17h1M22 33l-7 6 7 6M42 33l7 6-7 6M35 31l-6 16"/></svg></div><div class="pedestal"><b>Web</b><span>Del material del cliente a la publicación.</span></div></li>
+  </ul>
+  <article class="obra">
+   <button class="marco alto"><img src="img/capsule1.jpg" alt="Pieza de Capsule GTM: la misma empresa, tres veces"></button>
+   <div class="cartela"><h3>La misma empresa</h3><p class="tec">Pieza de contenido · Capsule GTM</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco alto"><img src="img/capsule2.jpg" alt="Pieza de Capsule GTM: el mensaje es tu marca"></button>
+   <div class="cartela"><h3>El mensaje</h3><p class="tec">Pieza de contenido · Capsule GTM</p></div>
+  </article>
+  <article class="obra">
+   <button class="marco alto"><img src="img/capsule3.jpg" alt="Pieza de Capsule GTM: la demo salió bien, ¿y después?"></button>
+   <div class="cartela"><h3>Después de la demo</h3><p class="tec">Pieza de contenido · Capsule GTM</p></div>
+  </article>
+ </section>
+
+ <section class="sala" id="experiencias">
+  <div class="rotulo"><b>Sala 4</b><h2>Experiencias</h2><p>Eventos y viajes con Beatz Productora, Auckland, Maxdream y Vail Travel: proveedores, cronogramas y trato con la gente.</p></div>
+  <div class="cifra"><span class="num">300</span>asistentes en los eventos que coordiné</div>
+  <div class="cifra"><span class="num">6</span>viajes grupales</div>
+  <div class="cifra"><span class="num">35</span>pasajeros por salida</div>
+  <article class="obra">
+   <button class="marco"><img src="img/visuales.jpg" alt="Planos de visuales: ojos, aros de luz y un eclipse sobre el mar"></button>
+   <div class="cartela"><h3>Visuales para cabina</h3><p class="tec">Proyecto propio · VJ</p><p>Parten de mis propios ojos y terminan en paisajes.</p></div>
+  </article>
+ </section>
+
+ <section class="sala" id="archivo">
+  <div class="rotulo"><b>Sala 5</b><h2>Archivo</h2><p>Dónde trabajé y con qué.</p></div>
+  <div class="ficha"><h3>Recorrido</h3><ul>
+   <li>Playskit y Capsule GTM<span>2026 · webs, contenido y flujos con IA</span></li>
+   <li>Agustín Cuenca<span>2022 – 2023 · proyectos digitales y Marketing Operations</span></li>
+   <li>Auckland, Maxdream y Vail Travel<span>2021 – 2024 · experiencia del cliente y operaciones</span></li>
+   <li>Beatz Productora<span>2021 – 2022 · marketing de experiencias y eventos</span></li>
+  </ul></div>
+  <div class="ficha"><h3>Materiales</h3><ul>
+   <li>IA y automatización<span>Claude Code, Codex, ChatGPT, skills, ManyChat. HeyReach e Instantly (inicial), Smartlead (junior)</span></li>
+   <li>Web y contenido<span>Landing pages, presskits, GitHub Pages, Canva, Remotion con asistencia de IA</span></li>
+   <li>Marketing<span>Experiencias, eventos, marca, operaciones, seguimiento comercial</span></li>
+   <li>Formación<span>Tecnicatura en Administración (UTN, en curso)</span></li>
+  </ul></div>
+ </section>
+
+ <section class="sala" id="contacto">
+  <div class="salida">
+   <h2>Salida</h2>
+   <p>¿Sumamos tu proyecto a la colección?<br>Jornada completa, parcial o por proyecto.</p>
+   <a class="boton" href="mailto:Renataexp.lab@gmail.com">Renataexp.lab@gmail.com</a>
+   <a class="boton" href="https://linkedin.com/in/renata-experience/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a class="boton" href="cv.pdf" download="Renata_Nasuti_CV.pdf">Llevate el folleto (CV) ↓</a>
+  </div>
+ </section>
+
+</div>
+</div>
+</main>
+
+<nav class="plano" aria-label="Plano del museo">
+ <a href="#artista">Artista</a><a href="#webs">Webs</a><a href="#agentes">Agentes</a><a href="#experiencias">Experiencias</a><a href="#archivo">Archivo</a><a href="#contacto">Salida</a><button id="guia" type="button" aria-pressed="false" aria-label="Visita guiada">▶<span> Visita guiada</span></button>
+</nav>
+
+<dialog id="lupa"><img alt=""><div><h3></h3><span id="extra"></span><button>Cerrar</button></div></dialog>
+
+<script>
+const raiz = document.documentElement, museo = document.getElementById("museo"), pista = document.getElementById("pista");
+const salas = [...document.querySelectorAll(".sala")];
+const enlaces = [...document.querySelectorAll(".plano a")];
+const entrada = document.getElementById("entrada");
+const amplio = matchMedia("(min-width:900px) and (min-height:560px)");
+let caminando = false;
+
+function medir() {
+  caminando = amplio.matches;
+  raiz.classList.toggle("caminar", caminando);
+  pista.style.transform = "";
+  museo.style.height = caminando ? pista.scrollWidth - innerWidth + innerHeight + "px" : "";
+  andar();
+}
+function andar() {
+  if (caminando) {
+    const x = Math.min(Math.max(scrollY - museo.offsetTop, 0), pista.scrollWidth - innerWidth);
+    pista.style.transform = `translateX(${-x}px)`;
+  }
+  let actual = -1;
+  salas.forEach((s, i) => {
+    const r = s.getBoundingClientRect();
+    if (caminando ? r.left < innerWidth / 2 && museo.getBoundingClientRect().top < innerHeight / 2 : r.top < innerHeight / 2) actual = i;
+  });
+  enlaces.forEach((a, i) => a.setAttribute("aria-current", i === actual));
+}
+// posición de scroll que deja un elemento a la vista
+function ir(el, suave) {
+  const top = caminando
+    ? museo.offsetTop + el.getBoundingClientRect().left - pista.getBoundingClientRect().left - (el.classList.contains("sala") ? 0 : innerWidth * .2)
+    : el.getBoundingClientRect().top + scrollY;
+  scrollTo({top, behavior: suave ? "smooth" : "auto"});
+}
+const abrirPuertas = () => entrada.classList.add("abierto");
+document.getElementById("abrir").onclick = () => { abrirPuertas(); entrada.querySelector(".hall a").focus(); };
+addEventListener("scroll", () => { if (scrollY > 20) abrirPuertas(); andar(); }, {passive: true});
+addEventListener("resize", medir);
+addEventListener("load", () => {
+  medir();
+  const sala = salas.find(s => "#" + s.id === location.hash);
+  if (sala) { abrirPuertas(); ir(sala); }
+});
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); abrirPuertas();
+  history.replaceState(null, "", a.hash);
+  ir(document.querySelector(a.hash), true);
+}));
+// con teclado, el museo camina hasta la obra enfocada
+pista.addEventListener("focusin", e => {
+  if (!caminando || !e.target.matches(":focus-visible")) return;
+  document.querySelector(".ventana").scrollLeft = 0;
+  ir(e.target.closest(".obra, .sala"));
+});
+// en compu, las flechas también caminan
+addEventListener("keydown", e => {
+  if (!caminando || lupa.open || !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+  scrollBy({top: (e.key === "ArrowRight" ? 1 : -1) * innerWidth * .5, behavior: "smooth"});
+});
+
+const lupa = document.getElementById("lupa");
+document.querySelectorAll(".marco").forEach(m => m.onclick = () => {
+  const obra = m.closest(".obra"), img = m.querySelector("img"), link = obra.querySelector(".cartela a");
+  lupa.querySelector("img").src = img.src;
+  lupa.querySelector("img").alt = img.alt;
+  lupa.querySelector("h3").textContent = obra.querySelector("h3").textContent;
+  document.getElementById("extra").replaceChildren(...(link ? [link.cloneNode(true)] : []));
+  lupa.showModal();
+});
+lupa.querySelector("button").onclick = () => lupa.close();
+lupa.onclick = e => { if (e.target === lupa) lupa.close(); };
+// animaciones de museo
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  raiz.classList.add("anima");
+  const piezas = document.querySelectorAll(".rotulo, .obra, .vitrinas li, .cifra, .ficha, .salida");
+  document.querySelectorAll(".vitrinas li").forEach((li, i) => li.style.setProperty("--d", i * .25 + "s"));
+  document.querySelectorAll(".vidrio svg > *").forEach(p => p.setAttribute("pathLength", "1"));
+  const contar = num => {
+    const fin = +num.textContent, t0 = performance.now();
+    (function paso(t) {
+      const k = Math.min((t - t0) / 1800, 1);
+      num.textContent = Math.round(fin * (1 - (1 - k) ** 3));
+      if (k < 1) requestAnimationFrame(paso);
+    })(t0);
+  };
+  const ojo = new IntersectionObserver(vistas => vistas.forEach(v => {
+    if (!v.isIntersecting) return;
+    v.target.classList.add("visto");
+    const num = v.target.querySelector(".num");
+    if (num) contar(num);
+    ojo.unobserve(v.target);
+  }), {threshold: .25});
+  piezas.forEach(p => { p.classList.add("ver"); ojo.observe(p); });
+
+  // el cuadro se inclina como un vidrio al mirarlo
+  document.querySelectorAll(".marco").forEach(m => {
+    m.addEventListener("pointermove", e => {
+      const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      m.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+    });
+    m.addEventListener("pointerleave", () => m.style.transform = "");
+  });
+  // la pared se mueve apenas mientras caminás
+  addEventListener("scroll", () => raiz.style.setProperty("--paso", scrollY / Math.max(raiz.scrollHeight - innerHeight, 1)), {passive: true});
+}
+
+// visita guiada: camina sola hasta que la persona toca algo
+const guia = document.getElementById("guia");
+let tour = 0;
+function parar() {
+  cancelAnimationFrame(tour); tour = 0;
+  guia.setAttribute("aria-pressed", "false");
+  guia.innerHTML = "▶<span> Visita guiada</span>";
+}
+guia.onclick = () => {
+  if (tour) return parar();
+  abrirPuertas();
+  guia.setAttribute("aria-pressed", "true");
+  guia.innerHTML = "❚❚<span> Pausar</span>";
+  let antes = performance.now(), y = scrollY;
+  const espera = scrollY < 20 ? 1500 : 0, desde = antes + espera;
+  (function andarSolo(t) {
+    if (t > desde) {
+      y += Math.min(t - antes, 50) * .16;
+      scrollTo({top: y, behavior: "instant"});
+      if (y >= raiz.scrollHeight - innerHeight) return parar();
+    }
+    antes = t;
+    tour = requestAnimationFrame(andarSolo);
+  })(antes);
+};
+["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => addEventListener(ev, e => {
+  if (tour && !guia.contains(e.target)) parar();
+}, {passive: true}));
+medir();
+</script>
+</body>
+</html>
